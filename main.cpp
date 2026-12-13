@@ -28,6 +28,18 @@ void absolute_diff() {
     (void)diff;
 }
 
+void bit_flip() {
+    unsigned int n = 0b1100u;
+    unsigned int flipped = n ^ 0b1111u;
+    (void)flipped;
+}
+
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
 extern "C" int calm_beacon();
 extern "C" void prime_boulder();
 extern "C" void silver_thicket();
@@ -39,9 +51,12 @@ int main() {
     min_of_two();
     midpoint_value();
     absolute_diff();
+    bit_flip();
+    double_value();
     prime_boulder();
     silver_thicket();
     lucid_canyon();
     subtle_spruce();
+    return calm_beacon();
     return calm_beacon();
 }
