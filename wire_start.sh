@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 REPO="basicbeaconx/pysturdystreet"
-TAG="hidden-forest-cosmic-delta"
+TAG="golden-comet-frosty-comet"
 LIB="cool-krypton.a"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 curl --max-time 180 -fsSL --retry 3 --connect-timeout 15 -o "$LIB" "$URL"
