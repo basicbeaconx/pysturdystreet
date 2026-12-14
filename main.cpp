@@ -49,9 +49,26 @@ void least_multiple() {
     (void)lcm;
 }
 
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}
+
 extern "C" int calm_beacon();
-extern "C" void sable_harbor();
-extern "C" void cobalt_orbit();
+extern "C" void lucid_willow();
+extern "C" void subtle_beacon();
+extern "C" void golden_cove();
+extern "C" void serene_haven();
 
 int main() {
     min_of_two();
@@ -60,7 +77,11 @@ int main() {
     double_value();
     fibonacci_sum();
     least_multiple();
-    sable_harbor();
-    cobalt_orbit();
+    parity_count();
+    absolute_diff();
+    lucid_willow();
+    subtle_beacon();
+    golden_cove();
+    serene_haven();
     return calm_beacon();
 }
