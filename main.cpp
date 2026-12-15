@@ -58,12 +58,6 @@ void parity_count() {
     (void)odds;
 }
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -78,10 +72,10 @@ int main() {
     fibonacci_sum();
     least_multiple();
     parity_count();
-    absolute_diff();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
 }
