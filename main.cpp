@@ -102,6 +102,19 @@ void is_palindrome() {
     (void)palindrome;
 }
 
+void xor_checksum() {
+    int values[4] = {12, 7, 25, 40};
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) checksum ^= values[i];
+    (void)checksum;
+}
+
+void power_of_two() {
+    unsigned int n = 64u;
+    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
+    (void)is_power;
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -122,10 +135,13 @@ int main() {
     divisor_count();
     text_length();
     is_palindrome();
+    xor_checksum();
+    power_of_two();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
