@@ -87,6 +87,21 @@ void divisor_count() {
     (void)count;
 }
 
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
+void is_palindrome() {
+    std::string text = "level";
+    bool palindrome = true;
+    for (std::size_t i = 0; i < text.size() / 2; ++i) {
+        if (text[i] != text[text.size() - 1 - i]) { palindrome = false; break; }
+    }
+    (void)palindrome;
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -105,10 +120,13 @@ int main() {
     leading_zeros();
     geometric_sum();
     divisor_count();
+    text_length();
+    is_palindrome();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
