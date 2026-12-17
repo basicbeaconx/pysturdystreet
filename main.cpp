@@ -134,6 +134,22 @@ void sum_evens() {
     (void)acc;
 }
 
+void divisor_count() {
+    int n = 36;
+    int count = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) count += 1;
+    }
+    (void)count;
+}
+
+void count_zeros() {
+    int n = 102030;
+    int zeros = 0;
+    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
+    (void)zeros;
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -159,10 +175,13 @@ int main() {
     digit_count();
     collect_triples();
     sum_evens();
+    divisor_count();
+    count_zeros();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
