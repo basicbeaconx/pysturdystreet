@@ -78,15 +78,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 void text_length() {
     std::string text = "cascade";
     std::size_t n = text.size();
@@ -160,7 +151,6 @@ int main() {
     absolute_diff();
     leading_zeros();
     geometric_sum();
-    divisor_count();
     text_length();
     is_palindrome();
     xor_checksum();
@@ -173,6 +163,7 @@ int main() {
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
