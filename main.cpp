@@ -143,16 +143,6 @@ void count_down() {
     (void)acc;
 }
 
-void mask_lowest_n_bits() {
-    unsigned int word = 0xDEADBEEFu;
-    unsigned int width = 11u;
-    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
-    unsigned int kept = word & mask;
-    unsigned int dropped = word & ~mask;
-    unsigned int result = kept ^ (dropped >> width);
-    (void)result;
-}
-
 void merge_overlapping_intervals() {
     std::vector<std::vector<int>> intervals = {{5, 7}, {1, 3}, {2, 6}, {8, 10}, {15, 18}, {9, 12}};
     for (std::size_t i = 1; i < intervals.size(); ++i) {
@@ -201,12 +191,12 @@ int main() {
     count_zeros();
     divisor_count();
     count_down();
-    mask_lowest_n_bits();
     merge_overlapping_intervals();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
