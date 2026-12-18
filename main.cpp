@@ -106,12 +106,6 @@ void power_of_two() {
     (void)is_power;
 }
 
-void count_down() {
-    int acc = 0;
-    for (int i = 8; i > 0; --i) acc += i;
-    (void)acc;
-}
-
 void digit_count() {
     int n = 1234567;
     int digits = 0;
@@ -132,15 +126,6 @@ void sum_evens() {
     int acc = 0;
     for (int i = 0; i < 5; ++i) acc += values[i];
     (void)acc;
-}
-
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
 }
 
 void count_zeros() {
@@ -171,16 +156,15 @@ int main() {
     is_palindrome();
     xor_checksum();
     power_of_two();
-    count_down();
     digit_count();
     collect_triples();
     sum_evens();
-    divisor_count();
     count_zeros();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
