@@ -106,13 +106,6 @@ void power_of_two() {
     (void)is_power;
 }
 
-void digit_count() {
-    int n = 1234567;
-    int digits = 0;
-    while (n > 0) { digits += 1; n /= 10; }
-    (void)digits;
-}
-
 void collect_triples() {
     std::vector<int> values;
     for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
@@ -156,7 +149,6 @@ int main() {
     is_palindrome();
     xor_checksum();
     power_of_two();
-    digit_count();
     collect_triples();
     sum_evens();
     count_zeros();
@@ -164,6 +156,7 @@ int main() {
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
