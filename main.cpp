@@ -143,6 +143,38 @@ void count_down() {
     (void)acc;
 }
 
+void mask_lowest_n_bits() {
+    unsigned int word = 0xDEADBEEFu;
+    unsigned int width = 11u;
+    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
+    unsigned int kept = word & mask;
+    unsigned int dropped = word & ~mask;
+    unsigned int result = kept ^ (dropped >> width);
+    (void)result;
+}
+
+void merge_overlapping_intervals() {
+    std::vector<std::vector<int>> intervals = {{5, 7}, {1, 3}, {2, 6}, {8, 10}, {15, 18}, {9, 12}};
+    for (std::size_t i = 1; i < intervals.size(); ++i) {
+        std::vector<int> key = intervals[i];
+        std::size_t j = i;
+        while (j > 0 && intervals[j - 1][0] > key[0]) { intervals[j] = intervals[j - 1]; --j; }
+        intervals[j] = key;
+    }
+    std::vector<std::vector<int>> merged;
+    for (const auto& iv : intervals) {
+        if (!merged.empty() && iv[0] <= merged.back()[1]) {
+            if (iv[1] > merged.back()[1]) merged.back()[1] = iv[1];
+        } else {
+            merged.push_back(iv);
+        }
+    }
+    int covered = 0;
+    for (const auto& m : merged) covered += m[1] - m[0];
+    (void)covered;
+    (void)merged.size();
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -169,10 +201,13 @@ int main() {
     count_zeros();
     divisor_count();
     count_down();
+    mask_lowest_n_bits();
+    merge_overlapping_intervals();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
+    return calm_beacon();
     return calm_beacon();
     return calm_beacon();
     return calm_beacon();
