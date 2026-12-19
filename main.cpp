@@ -174,6 +174,29 @@ void compute_octagonal_number() {
     (void)sum_even_indices;
 }
 
+void compute_stern_diatomic() {
+    const int n = 100;
+    std::vector<long long> stern(n + 1, 0);
+    stern[1] = 1;
+    for (int i = 1; i <= n / 2; ++i) {
+        stern[static_cast<std::size_t>(2 * i)] = stern[static_cast<std::size_t>(i)];
+        if (2 * i + 1 <= n) stern[static_cast<std::size_t>(2 * i + 1)] = stern[static_cast<std::size_t>(i)] + stern[static_cast<std::size_t>(i + 1)];
+    }
+    long long maximum = 0;
+    for (long long v : stern) if (v > maximum) maximum = v;
+    (void)maximum;
+}
+
+void trim_left_whitespace() {
+    std::string raw = "\t  \n  leading spaces removed";
+    std::size_t start = 0;
+    while (start < raw.size() && (raw[start] == ' ' || raw[start] == '\t' || raw[start] == '\n')) ++start;
+    std::string trimmed = raw.substr(start);
+    std::size_t removed = start;
+    (void)removed;
+    (void)trimmed;
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -202,6 +225,8 @@ int main() {
     merge_overlapping_intervals();
     mask_lowest_n_bits();
     compute_octagonal_number();
+    compute_stern_diatomic();
+    trim_left_whitespace();
     lucid_willow();
     subtle_beacon();
     golden_cove();
