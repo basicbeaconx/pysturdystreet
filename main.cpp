@@ -128,15 +128,6 @@ void count_zeros() {
     (void)zeros;
 }
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 void count_down() {
     int acc = 0;
     for (int i = 8; i > 0; --i) acc += i;
@@ -189,26 +180,11 @@ int main() {
     collect_triples();
     sum_evens();
     count_zeros();
-    divisor_count();
     count_down();
     merge_overlapping_intervals();
     lucid_willow();
     subtle_beacon();
     golden_cove();
     serene_haven();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
-    return calm_beacon();
     return calm_beacon();
 }
