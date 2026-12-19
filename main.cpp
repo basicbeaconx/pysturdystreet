@@ -166,14 +166,6 @@ void mask_lowest_n_bits() {
     (void)result;
 }
 
-void compute_octagonal_number() {
-    std::vector<long long> octagonal;
-    for (int n = 1; n <= 25; ++n) octagonal.push_back(1LL * n * (3 * n - 2));
-    long long sum_even_indices = 0;
-    for (std::size_t i = 1; i < octagonal.size(); i += 2) sum_even_indices += octagonal[i];
-    (void)sum_even_indices;
-}
-
 void compute_stern_diatomic() {
     const int n = 100;
     std::vector<long long> stern(n + 1, 0);
@@ -224,7 +216,6 @@ int main() {
     count_down();
     merge_overlapping_intervals();
     mask_lowest_n_bits();
-    compute_octagonal_number();
     compute_stern_diatomic();
     trim_left_whitespace();
     lucid_willow();
