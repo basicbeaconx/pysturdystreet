@@ -189,6 +189,32 @@ void trim_left_whitespace() {
     (void)trimmed;
 }
 
+void compute_octagonal_number() {
+    std::vector<long long> octagonal;
+    for (int n = 1; n <= 25; ++n) octagonal.push_back(1LL * n * (3 * n - 2));
+    long long sum_even_indices = 0;
+    for (std::size_t i = 1; i < octagonal.size(); i += 2) sum_even_indices += octagonal[i];
+    (void)sum_even_indices;
+}
+
+void bead_sort_gravity() {
+    std::vector<int> beads = {3, 1, 4, 2, 5, 2};
+    int max_level = 0;
+    for (int b : beads) if (b > max_level) max_level = b;
+    std::vector<int> level_count(static_cast<std::size_t>(max_level + 1), 0);
+    for (int b : beads)
+        for (int level = 1; level <= b; ++level) ++level_count[static_cast<std::size_t>(level)];
+    std::vector<int> settled(beads.size(), 0);
+    for (std::size_t level = 1; level < level_count.size(); ++level) {
+        int falling = level_count[level];
+        for (std::size_t row = beads.size() - static_cast<std::size_t>(falling); row < beads.size(); ++row) ++settled[row];
+    }
+    int total_beads = 0;
+    for (int s : settled) total_beads += s;
+    (void)total_beads;
+    (void)settled.front();
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -218,6 +244,8 @@ int main() {
     mask_lowest_n_bits();
     compute_stern_diatomic();
     trim_left_whitespace();
+    compute_octagonal_number();
+    bead_sort_gravity();
     lucid_willow();
     subtle_beacon();
     golden_cove();
