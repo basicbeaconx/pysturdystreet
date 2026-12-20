@@ -189,14 +189,6 @@ void trim_left_whitespace() {
     (void)trimmed;
 }
 
-void compute_octagonal_number() {
-    std::vector<long long> octagonal;
-    for (int n = 1; n <= 25; ++n) octagonal.push_back(1LL * n * (3 * n - 2));
-    long long sum_even_indices = 0;
-    for (std::size_t i = 1; i < octagonal.size(); i += 2) sum_even_indices += octagonal[i];
-    (void)sum_even_indices;
-}
-
 void bead_sort_gravity() {
     std::vector<int> beads = {3, 1, 4, 2, 5, 2};
     int max_level = 0;
@@ -271,7 +263,6 @@ int main() {
     mask_lowest_n_bits();
     compute_stern_diatomic();
     trim_left_whitespace();
-    compute_octagonal_number();
     bead_sort_gravity();
     compute_harmonic_mean();
     compute_crc32_bitwise();
