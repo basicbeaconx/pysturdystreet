@@ -215,6 +215,33 @@ void bead_sort_gravity() {
     (void)settled.front();
 }
 
+void compute_harmonic_mean() {
+    double speeds[5] = {40.0, 60.0, 50.0, 30.0, 75.0};
+    double reciprocal_sum = 0.0;
+    int used = 0;
+    for (double s : speeds) {
+        if (s == 0.0) continue;
+        reciprocal_sum += 1.0 / s;
+        ++used;
+    }
+    double harmonic = used > 0 && reciprocal_sum != 0.0 ? used / reciprocal_sum : 0.0;
+    (void)harmonic;
+}
+
+void compute_crc32_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFFFFFu;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned char>(ch);
+        for (int bit = 0; bit < 8; ++bit) {
+            unsigned int mask = 0u - (crc & 1u);
+            crc = (crc >> 1) ^ (0xEDB88320u & mask);
+        }
+    }
+    unsigned int result = crc ^ 0xFFFFFFFFu;
+    (void)result;
+}
+
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -246,6 +273,8 @@ int main() {
     trim_left_whitespace();
     compute_octagonal_number();
     bead_sort_gravity();
+    compute_harmonic_mean();
+    compute_crc32_bitwise();
     lucid_willow();
     subtle_beacon();
     golden_cove();
