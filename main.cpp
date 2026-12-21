@@ -220,14 +220,6 @@ void mask_lowest_n_bits() {
     (void)result;
 }
 
-void compute_octagonal_number() {
-    std::vector<long long> octagonal;
-    for (int n = 1; n <= 25; ++n) octagonal.push_back(1LL * n * (3 * n - 2));
-    long long sum_even_indices = 0;
-    for (std::size_t i = 1; i < octagonal.size(); i += 2) sum_even_indices += octagonal[i];
-    (void)sum_even_indices;
-}
-
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -259,7 +251,6 @@ int main() {
     bead_sort_gravity();
     compute_harmonic_mean();
     mask_lowest_n_bits();
-    compute_octagonal_number();
     lucid_willow();
     subtle_beacon();
     golden_cove();
