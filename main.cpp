@@ -128,12 +128,6 @@ void count_zeros() {
     (void)zeros;
 }
 
-void count_down() {
-    int acc = 0;
-    for (int i = 8; i > 0; --i) acc += i;
-    (void)acc;
-}
-
 void merge_overlapping_intervals() {
     std::vector<std::vector<int>> intervals = {{5, 7}, {1, 3}, {2, 6}, {8, 10}, {15, 18}, {9, 12}};
     for (std::size_t i = 1; i < intervals.size(); ++i) {
@@ -210,16 +204,6 @@ void compute_harmonic_mean() {
     (void)harmonic;
 }
 
-void mask_lowest_n_bits() {
-    unsigned int word = 0xDEADBEEFu;
-    unsigned int width = 11u;
-    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
-    unsigned int kept = word & mask;
-    unsigned int dropped = word & ~mask;
-    unsigned int result = kept ^ (dropped >> width);
-    (void)result;
-}
-
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -244,13 +228,11 @@ int main() {
     collect_triples();
     sum_evens();
     count_zeros();
-    count_down();
     merge_overlapping_intervals();
     compute_stern_diatomic();
     trim_left_whitespace();
     bead_sort_gravity();
     compute_harmonic_mean();
-    mask_lowest_n_bits();
     lucid_willow();
     subtle_beacon();
     golden_cove();
