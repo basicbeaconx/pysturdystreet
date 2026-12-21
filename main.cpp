@@ -156,16 +156,6 @@ void merge_overlapping_intervals() {
     (void)merged.size();
 }
 
-void mask_lowest_n_bits() {
-    unsigned int word = 0xDEADBEEFu;
-    unsigned int width = 11u;
-    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
-    unsigned int kept = word & mask;
-    unsigned int dropped = word & ~mask;
-    unsigned int result = kept ^ (dropped >> width);
-    (void)result;
-}
-
 void compute_stern_diatomic() {
     const int n = 100;
     std::vector<long long> stern(n + 1, 0);
@@ -220,20 +210,6 @@ void compute_harmonic_mean() {
     (void)harmonic;
 }
 
-void compute_crc32_bitwise() {
-    std::string data = "123456789";
-    unsigned int crc = 0xFFFFFFFFu;
-    for (char ch : data) {
-        crc ^= static_cast<unsigned char>(ch);
-        for (int bit = 0; bit < 8; ++bit) {
-            unsigned int mask = 0u - (crc & 1u);
-            crc = (crc >> 1) ^ (0xEDB88320u & mask);
-        }
-    }
-    unsigned int result = crc ^ 0xFFFFFFFFu;
-    (void)result;
-}
-
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -260,12 +236,10 @@ int main() {
     count_zeros();
     count_down();
     merge_overlapping_intervals();
-    mask_lowest_n_bits();
     compute_stern_diatomic();
     trim_left_whitespace();
     bead_sort_gravity();
     compute_harmonic_mean();
-    compute_crc32_bitwise();
     lucid_willow();
     subtle_beacon();
     golden_cove();
