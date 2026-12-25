@@ -204,24 +204,6 @@ void compute_harmonic_mean() {
     (void)harmonic;
 }
 
-void mask_lowest_n_bits() {
-    unsigned int word = 0xDEADBEEFu;
-    unsigned int width = 11u;
-    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
-    unsigned int kept = word & mask;
-    unsigned int dropped = word & ~mask;
-    unsigned int result = kept ^ (dropped >> width);
-    (void)result;
-}
-
-void compute_octagonal_number() {
-    std::vector<long long> octagonal;
-    for (int n = 1; n <= 25; ++n) octagonal.push_back(1LL * n * (3 * n - 2));
-    long long sum_even_indices = 0;
-    for (std::size_t i = 1; i < octagonal.size(); i += 2) sum_even_indices += octagonal[i];
-    (void)sum_even_indices;
-}
-
 extern "C" int calm_beacon();
 extern "C" void lucid_willow();
 extern "C" void subtle_beacon();
@@ -251,8 +233,6 @@ int main() {
     trim_left_whitespace();
     bead_sort_gravity();
     compute_harmonic_mean();
-    mask_lowest_n_bits();
-    compute_octagonal_number();
     lucid_willow();
     subtle_beacon();
     golden_cove();
